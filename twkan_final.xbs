@@ -1,0 +1,54 @@
+{
+  "sourceName": "台湾小说网",
+  "sourceUrl": "https://twkan.com",
+  "sourceType": "text",
+  "weight": 100,
+  "enabled": true,
+
+  "httpHeaders": {
+    "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 14_8 like Mac OS X)"
+  },
+
+  "searchBook": {
+    "actionID": "searchBook",
+    "requestInfo": "/search/{{key}}/1.html",
+    "host": "https://twkan.com",
+    "responseFormatType": "html",
+    "parserID": "DOM",
+    "list": "//div[contains(@class,'newbox')]//li",
+    "bookName": ".//h3",
+    "author": ".//label[1]",
+    "detailUrl": ".//a/@href"
+  },
+
+  "bookDetail": {
+    "actionID": "bookDetail",
+    "detailUrl": "@js: return params.requestInfo;",
+    "host": "https://twkan.com",
+    "responseFormatType": "html",
+    "parserID": "DOM",
+    "name": "//meta[@property='book_name']/@content",
+    "author": "//meta[@property='author']/@content",
+    "desc": "//meta[@property='description']/@content",
+    "tocUrl": "//a[contains(@class,'more-btn')]/@href"
+  },
+
+  "chapterList": {
+    "actionID": "chapterList",
+    "host": "https://twkan.com",
+    "list": "//ul/li",
+    "title": ".//a",
+    "url": ".//a/@href",
+    "responseFormatType": "html",
+    "parserID": "DOM"
+  },
+
+  "chapterContent": {
+    "actionID": "chapterContent",
+    "host": "https://twkan.com",
+    "content": "//*[@class='txtnav']",
+    "responseFormatType": "html",
+    "parserID": "DOM",
+    "nextPageUrl": "//a[contains(text(),'下一页')]/@href"
+  }
+}
