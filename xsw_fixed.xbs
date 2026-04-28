@@ -1,0 +1,48 @@
+{
+  "sourceName": "xsw小说",
+  "sourceUrl": "https://m.xsw.tw",
+  "sourceType": "text",
+  "weight": 100,
+
+  "httpHeaders": {
+    "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 14_8 like Mac OS X)"
+  },
+
+  "searchBook": {
+    "actionID": "searchBook",
+    "requestInfo": "https://m.xsw.tw/search.php?keyword=%@keyWord",
+    "responseFormatType": "html",
+    "parserID": "DOM",
+    "list": "//li",
+    "bookName": "//a",
+    "author": "//span[contains(@class,'author')]",
+    "detailUrl": "//a/@href"
+  },
+
+  "bookDetail": {
+    "actionID": "bookDetail",
+    "detailUrl": "@js: return params.requestInfo;",
+    "responseFormatType": "html",
+    "parserID": "DOM",
+    "name": "//h1",
+    "author": "//span[contains(@class,'author')]",
+    "desc": "//div[@id='intro']//text()"
+  },
+
+  "chapterList": {
+    "actionID": "chapterList",
+    "list": "//ul[@id='list']//li",
+    "title": "//a",
+    "url": "//a/@href",
+    "responseFormatType": "html",
+    "parserID": "DOM"
+  },
+
+  "chapterContent": {
+    "actionID": "chapterContent",
+    "content": "//*[@id='content']",
+    "responseFormatType": "html",
+    "parserID": "DOM",
+    "nextPageUrl": "//a[contains(text(),'下一页')]/@href"
+  }
+}
